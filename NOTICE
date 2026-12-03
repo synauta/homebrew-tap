@@ -1,0 +1,7 @@
+Synauta Homebrew tap
+Copyright 2026 Synauta contributors
+
+The formula and repository tooling are licensed under AGPL-3.0-only.
+The formula installs the official Synauta npm distribution without changing its licenses.
+That distribution includes Apache-2.0 components identified in its retained NOTICE
+and LICENSES directory. Vendor agents are not bundled with this tap.

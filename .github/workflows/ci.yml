@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: Formula CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formula-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@d482da0e602890d3160aade42e72c8556103bf04
+      - name: Set up the tap checkout
+        run: |
+          tap="$(brew --repository)/Library/Taps/synauta/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          if [ ! -e "$tap" ]; then
+            ln -s "$GITHUB_WORKSPACE" "$tap"
+          fi
+      - name: Validate formula and contribution policy
+        run: |
+          brew style Formula/synauta.rb
+          brew readall synauta/tap
+          node --test tests/cla.test.mjs
+      - name: Install and test the published connector
+        run: |
+          brew install --build-from-source synauta/tap/synauta
+          brew test synauta/tap/synauta
+          brew uninstall synauta
