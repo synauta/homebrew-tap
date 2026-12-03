@@ -15,7 +15,7 @@ class Synauta < Formula
     # Select the managed Node for this CLI without changing PATH for the user's agents.
     (bin/"synauta").write <<~SH
       #!/bin/sh
-      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/lib/node_modules/synauta/js/cli.mjs" "$@"
+      exec "#{formula_opt_bin("node")}/node" "#{libexec}/lib/node_modules/synauta/js/cli.mjs" "$@"
     SH
     chmod 0755, bin/"synauta"
   end
@@ -44,7 +44,7 @@ class Synauta < Formula
     })
     (testpath/"acp.json").write JSON.generate({
       connectionFile: "connection.json",
-      agents:         [{ instanceId: instance, command: (Formula["node"].opt_bin/"node").to_s,
+      agents:         [{ instanceId: instance, command: (formula_opt_bin("node")/"node").to_s,
                  args: [(testpath/"fixture.mjs").to_s], cwd: testpath.to_s }],
     })
     chmod 0600, [testpath/"connection.json", testpath/"acp.json"]
