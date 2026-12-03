@@ -57,4 +57,6 @@ This initial tap uses reviewed update PRs. There is no cross-repository publishi
 
 External contributions remain blocked by the CI contribution gate while the project's CLA agreement review is pending. It does not claim that an external contributor has signed an agreement.
 
+The trusted default-branch CLA workflow runs after Formula CI and checks the exact PR revision. It never executes PR code or consumes PR artifacts/caches with write permissions. If GitHub does not associate a PR number with a run, the required gate remains blocked; a maintainer can dispatch the trusted workflow with the PR number and exact head SHA. The repository does not enable `pull_request_target`.
+
 This project-maintained tap is not part of Homebrew/core.
