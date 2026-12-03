@@ -59,4 +59,6 @@ External contributions remain blocked by the CI contribution gate while the proj
 
 The trusted default-branch CLA workflow runs after Formula CI and checks the exact PR revision. It never executes PR code or consumes PR artifacts/caches with write permissions. If GitHub does not associate a PR number with a run, the required gate remains blocked; a maintainer can dispatch the trusted workflow with the PR number and exact head SHA. The repository does not enable `pull_request_target`.
 
+GitHub can omit the PR association when rerunning CI after the PR has been merged. Validate automatic contribution checks while the PR is open. For a historical recheck, dispatch **CLA gate** on `main` with the original PR number and exact head SHA; the same attribution policy still applies.
+
 This project-maintained tap is not part of Homebrew/core.
