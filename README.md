@@ -10,7 +10,7 @@ brew install synauta/tap/synauta
 synauta --version
 ```
 
-The formula currently packages stable **0.1.0**, the same connector published as `synauta@0.1.0` on npm. It includes the CLI, runner, ACP integration and protocol contracts. It does not install a Synauta server, database or vendor agent.
+The formula currently packages stable **0.2.0**, the same connector published as `synauta@0.2.0` on npm. It includes the CLI, runner, ACP integration and protocol contracts. It does not install a Synauta server, database or vendor agent.
 
 Homebrew supplies Node.js. The current connector supports Node 24.22.1+ in the 24.x line and Node 26.x; the formula is tested against Homebrew's current Node 26 release. The CI workflow targets Apple Silicon macOS and x86-64 Linux. Other Homebrew platforms are not covered by this tap's installation checks; npm remains available on supported Node platforms.
 
@@ -26,7 +26,7 @@ synauta acp setup --server 'https://your-synauta-server.example' --code YOUR-PAI
 
 Select Codex, Claude Code, Hermes or a custom ACP program, then confirm its executable and working directory. Existing agents keep their own accounts, models, tools, permissions and billing. Installation alone does not pair a computer, register an agent or start a background connection.
 
-Use the [client setup guide](https://github.com/synauta/synauta/blob/main/docs/npm-runner.md) for the full workflow. The `0.2.0-rc.1` trial stays on npm's `next` channel; this stable formula is not promoted to a prerelease automatically. The 0.2 trial requires its matching connector for M2–M4 features.
+Use the [client setup guide](https://github.com/synauta/synauta/blob/main/docs/npm-runner.md) for the full workflow. Stable 0.2.0 includes the work extensions for structured task handoff, explicit status reports and agent-published artifacts. Restart the existing connection after upgrading to enable them; no re-pairing is needed. The stable formula does not follow npm prerelease channels automatically.
 
 ## Upgrade and remove
 
