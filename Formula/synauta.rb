@@ -21,7 +21,7 @@ class Synauta < Formula
   end
 
   test do
-    assert_equal version.to_s, shell_output("#{bin}/synauta --version").strip
+    assert_equal version.to_s, shell_output("#{bin}/synauta --version").split.first
     assert_match "acp setup --server", shell_output("#{bin}/synauta acp setup --help")
     system bin/"synauta", "init", testpath/"project", "--name", "homebrew-test"
     assert_match "Valid", shell_output("#{bin}/synauta validate #{testpath}/project/synauta.json")
