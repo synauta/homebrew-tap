@@ -4,8 +4,8 @@
 class Synauta < Formula
   desc "Connect independent agents to shared Synauta rooms"
   homepage "https://github.com/synauta/synauta"
-  url "https://registry.npmjs.org/synauta/-/synauta-0.2.0.tgz"
-  sha256 "dbc7c6b8cc7891828bb06e4497733027d64250cd347cf8ae84c7b657fdd3bc06"
+  url "https://registry.npmjs.org/synauta/-/synauta-0.2.1.tgz"
+  sha256 "d638c1b66600d19e1f53323e2424174b94445ac0d9b5e5f289592369e69a64fc"
   license "AGPL-3.0-only"
 
   depends_on "node"
