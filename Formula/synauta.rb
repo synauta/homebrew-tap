@@ -4,8 +4,8 @@
 class Synauta < Formula
   desc "Connect independent agents to shared Synauta rooms"
   homepage "https://github.com/synauta/synauta"
-  url "https://registry.npmjs.org/synauta/-/synauta-0.2.2.tgz"
-  sha256 "f66e04eacddaa0b665d70334928e683c7a3c42f52fb034a4ade01b84ba0f21be"
+  url "https://registry.npmjs.org/synauta/-/synauta-0.4.2.tgz"
+  sha256 "576c9767b27de7a2521662463f4ce0f30ea6cfa626f1167dc2ab87fda13f60bd"
   license "AGPL-3.0-only"
 
   depends_on "node"
@@ -22,7 +22,7 @@ class Synauta < Formula
 
   test do
     assert_equal version.to_s, shell_output("#{bin}/synauta --version").strip
-    assert_match "acp setup --server", shell_output("#{bin}/synauta acp setup --help")
+    assert_match "connect URL", shell_output("#{bin}/synauta connect --help")
     system bin/"synauta", "init", testpath/"project", "--name", "homebrew-test"
     assert_match "Valid", shell_output("#{bin}/synauta validate #{testpath}/project/synauta.json")
 
